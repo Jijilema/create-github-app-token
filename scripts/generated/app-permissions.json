@@ -1,7 +1,7 @@
 {
   "title": "App Permissions",
   "type": "object",
-  "description": "The permissions granted to the user access token.",
+  "description": "The permissions granted to the fine-grained access token.",
   "properties": {
     "actions": {
       "type": "string",
@@ -19,9 +19,33 @@
         "write"
       ]
     },
+    "artifact_metadata": {
+      "type": "string",
+      "description": "The level of permission to grant the access token to create and retrieve build artifact metadata records.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "attestations": {
+      "type": "string",
+      "description": "The level of permission to create and retrieve the access token for repository attestations.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
     "checks": {
       "type": "string",
       "description": "The level of permission to grant the access token for checks on code.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "code_quality": {
+      "type": "string",
+      "description": "The level of permission to grant the access token to view and manage code quality data.",
       "enum": [
         "read",
         "write"
@@ -45,7 +69,7 @@
     },
     "dependabot_secrets": {
       "type": "string",
-      "description": "The leve of permission to grant the access token to manage Dependabot secrets.",
+      "description": "The level of permission to grant the access token to manage Dependabot secrets.",
       "enum": [
         "read",
         "write"
@@ -54,6 +78,14 @@
     "deployments": {
       "type": "string",
       "description": "The level of permission to grant the access token for deployments and deployment statuses.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "discussions": {
+      "type": "string",
+      "description": "The level of permission to grant the access token for discussions and related comments and labels.",
       "enum": [
         "read",
         "write"
@@ -70,6 +102,14 @@
     "issues": {
       "type": "string",
       "description": "The level of permission to grant the access token for issues and related comments, assignees, labels, and milestones.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "merge_queues": {
+      "type": "string",
+      "description": "The level of permission to grant the access token to manage the merge queues for a repository.",
       "enum": [
         "read",
         "write"
@@ -187,6 +227,14 @@
         "write"
       ]
     },
+    "custom_properties_for_organizations": {
+      "type": "string",
+      "description": "The level of permission to grant the access token to view and edit custom properties for an organization, when allowed by the property.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
     "members": {
       "type": "string",
       "description": "The level of permission to grant the access token for organization teams and members.",
@@ -221,7 +269,7 @@
     },
     "organization_custom_properties": {
       "type": "string",
-      "description": "The level of permission to grant the access token for custom property management.",
+      "description": "The level of permission to grant the access token for repository custom properties management at the organization level.",
       "enum": [
         "read",
         "write",
@@ -232,7 +280,25 @@
       "type": "string",
       "description": "The level of permission to grant the access token for managing access to GitHub Copilot for members of an organization with a Copilot Business subscription. This property is in public preview and is subject to change.",
       "enum": [
+        "read",
         "write"
+      ]
+    },
+    "organization_copilot_agent_settings": {
+      "type": "string",
+      "description": "The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization.",
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "organization_external_properties_for_repos": {
+      "type": "string",
+      "description": "The level of permission to grant the access token for managing external custom properties for repositories in an organization.",
+      "enum": [
+        "read",
+        "write",
+        "admin"
       ]
     },
     "organization_announcement_banners": {
@@ -322,14 +388,6 @@
         "write"
       ]
     },
-    "team_discussions": {
-      "type": "string",
-      "description": "The level of permission to grant the access token to manage team discussions and related comments.",
-      "enum": [
-        "read",
-        "write"
-      ]
-    },
     "email_addresses": {
       "type": "string",
       "description": "The level of permission to grant the access token to manage the email addresses belonging to a user.",
@@ -383,6 +441,15 @@
       "enum": [
         "read",
         "write"
+      ]
+    },
+    "enterprise_custom_properties_for_organizations": {
+      "type": "string",
+      "description": "The level of permission to grant the access token for organization custom properties management at the enterprise level.",
+      "enum": [
+        "read",
+        "write",
+        "admin"
       ]
     }
   },

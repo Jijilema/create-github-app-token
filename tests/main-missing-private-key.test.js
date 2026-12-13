@@ -1,10 +1,19 @@
-process.env.GITHUB_REPOSITORY_OWNER = "actions";
-process.env.GITHUB_REPOSITORY = "actions/create-github-app-token";
-process.env["INPUT_APP-ID"] = "123456";
+import { DEFAULT_ENV } from "./main.js";
 
-// Verify `main` exits with an error when neither the `private-key` nor `private_key` input is set.
-try {
-  await import("../main.js");
-} catch (error) {
-  console.error(error.message);
+for (const [key, value] of Object.entries({
+  ...DEFAULT_ENV,
+  "INPUT_PRIVATE-KEY": "",
+})) {
+  process.env[key] = value;
 }
+
+// Log only the error message, not the full stack trace, because the stack
+// trace contains environment-specific paths and ANSI codes that differ
+// between local and CI environments.
+const _error = console.error;
+console.error = (err) => _error(err?.message ?? err);
+
+// Verify `main` exits with an error when `private-key` is not set.
+const { default: promise } = await import("../main.js");
+await promise;
+process.exitCode = 0;
